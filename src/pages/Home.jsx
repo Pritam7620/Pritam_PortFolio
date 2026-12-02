@@ -4,9 +4,13 @@ import {
   Download,
   Code2,
   Sparkles
-} from 'lucide-react'
+} from "lucide-react";
+
+import { Link } from "react-router-dom";
 
 function Home() {
+  const resumePath = `${import.meta.env.BASE_URL}resume.pdf`;
+
   return (
     <section
       id="home"
@@ -37,37 +41,45 @@ function Home() {
             I enjoy solving problems and creating useful digital experiences.
           </p>
 
-          {/* Buttons */}
+          {/* Action Buttons */}
           <div className="flex flex-wrap gap-4 mt-8">
-            <a
-              href="/projects"
-              className="flex items-center gap-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold px-6 py-3 rounded-lg transition"
+
+            {/* View Projects */}
+            <Link
+              to="/projects"
+              className="flex items-center gap-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold px-6 py-3 rounded-lg transition duration-300 hover:shadow-lg hover:shadow-cyan-500/20"
             >
               View Projects
               <ArrowUpRight size={18} />
+            </Link>
+
+            {/* Download Resume */}
+            <a
+              href={resumePath}
+              download="Pritam_Chambhare_Resume.pdf"
+              className="flex items-center gap-2 border border-cyan-400 text-cyan-400 hover:bg-cyan-400 hover:text-slate-950 px-6 py-3 rounded-lg transition duration-300"
+            >
+              Download CV
+              <Download size={18} />
             </a>
 
-         <a
-  href="/resume.pdf"
-  download="Pritam_Chambhare_Resume.pdf"
-  className="flex items-center gap-2 border border-cyan-400 text-cyan-400 hover:bg-cyan-400 hover:text-slate-950 px-6 py-3 rounded-lg transition"
->
-  Download CV
-  <Download size={18} />
-</a>
           </div>
         </div>
 
         {/* Right Visual */}
         <div className="flex justify-center">
           <div className="w-64 h-64 md:w-80 md:h-80 rounded-full border border-cyan-400/30 bg-cyan-400/5 shadow-[0_0_80px_rgba(34,211,238,0.15)] flex items-center justify-center">
-            <Code2 size={120} className="text-cyan-400" strokeWidth={1} />
+            <Code2
+              size={120}
+              className="text-cyan-400"
+              strokeWidth={1}
+            />
           </div>
         </div>
 
       </div>
     </section>
-  )
+  );
 }
 
-export default Home
+export default Home;
